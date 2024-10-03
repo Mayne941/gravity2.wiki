@@ -1,1 +1,4 @@
-x
+## GRAViTy-V2 Workflows
+GRAViTyV2 is a resource-intensive application and it would be intractable to construct databases comprising every known viral genome. For this reason, we advise breaking down queries into several stages at differing levels of granularity: we call this the "pass" system.
+
+Imagine you have an RNA virus sequence with unknown taxonomy and you have minimal prior knowledge of its provenance. A "first pass" might compare your unknown sequence against representative members of each family in *Riboviria*. Your results then indicate that your unknown sequence is most similar to the sequence from *Flaviviridae*. A sensible consequent "second pass" would therefore be to re-run GRAViTy-V2, comparing your unknown sequence to a wide variety of genomes *Flaviviridae*, which will result in a much more precise taxonomy.
