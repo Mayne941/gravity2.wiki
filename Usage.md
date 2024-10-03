@@ -16,7 +16,7 @@ GRAViTy-V2 jobs are run on **reference sequences** (downloaded from GenBank), **
 
 GRAViTy-V2 is packaged with several utility functions to help you **generate VMR-like documents**, **scrape the latest VMR from the ICTV**, **convert multi-FASTA files to GenBank** format and **combine reference and user-provided sequence files**.
 
-<img src="figs/input_flowchart.png" alt="drawing" width="1000" />
+<img src="https://raw.githubusercontent.com/wiki/Mayne941/gravity2/figs/input_flowchart.png" alt="drawing" width="1000" />
 **GRAViTy-V2 Input Data & Utility Functions**
 Dashed line boxes are optional
 A: Scrape VMR
