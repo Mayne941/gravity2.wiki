@@ -1,9 +1,3 @@
-Contents
-1. Optimising GRAViTy-V2 workflows
-    1. Multi-pass workflows
-    1. Best practice for selecting optional parameters
-1. Running GRAViTy-V2 workflows from Docker containers
-
 ## Optimising GRAViTy-V2 workflows
 GRAViTy-V2 is a complex, resource-intensive application. Not adhering to best practice principles can lead to unnecessarily long run times and, in some cases, lacklustre results. 
 
@@ -33,4 +27,25 @@ Usage instructions differ for Docker containers, as this process involves hostin
 1. Exec into container (with bash shell) with ```$ docker exec -it XXXXXXX bash```, where `XXXXXXX` is your container ID
 1. Start a bash terminal ```$ bash```
 1. Confirm that GRAViTy-V2 is functional by calling the dependency test ```$ python3 -m cli.dep_test```
-1. xxxxxxxxxxxxxxxxxxx GUI access
+
+Guidance on using the GRAViTy-V2 GUI is not provided (hence CLI is recommended, see below), as this will differ vastly between users: some will simply be able to use ```$ docker inspect``` to find its IP address, then append `:8000/docs` to the end and access in the browsers. Users on WSL and HPC clusters (and possibly also Macs) will have to follow a more convoluted process: please consult your system administrator for guidance. 
+
+## CLI usage
+Currently, CLI support only extends for the `new_classification_full`, `dependency_test` and `example_run` endpoints. Expanding CLI support is on our development roadmap. These functions have limited argument parsing and work by reading a configuration file (.json format). It is possible, however, to use any GRAViTy-V2 function from the command line, by cURL'ing endpoints.
+
+### New classification
+An example configuration file is included in the repository (./data/eva/example_runfile.json). Users may copy and modify this file, then trigger from the command line as follows (swapping path-to-runfile with user's file path).
+
+```$ python3 -m cli.gravity_new_classification --runfile path-to-runfile}```
+
+It is possible to batch automate multiple GRAViTy-V2 runs in this manner. An example script is included in ./dev/automated_batch_run.py
+
+### Dependency test & example run
+These endpoints exist for the purposes of testing installations and troubleshooting dependency problems. They require no user input other than calling from the command line.
+
+```$ python3 -m cli.dep_test```
+
+```$ python3 -m cli.example_run```
+
+### cURLing endpoints
+Users may interact with any GRAViTy-V2 endpoint programmatically with cURL, either via scripting a payload or by reading in json config files. Full API schema to support this are generated automatically by the GRAViTy-V2 API: the easiest way to view this is to start the GRAViTy-V2 API and visit http://127.0.0.1:8000/openapi.json (assuming deployment on localhost). 
