@@ -6,9 +6,6 @@ It would be intractable to construct databases comprising every known viral geno
 
 Imagine you have an RNA virus sequence with unknown taxonomy and you have minimal prior knowledge of its provenance. A "first pass" might compare your unknown sequence against representative members of each family in *Riboviria*. Your results then indicate that your unknown sequence is most similar to the sequence from *Flaviviridae*. A sensible consequent "second pass" would therefore be to re-run GRAViTy-V2, comparing your unknown sequence to a wide variety of genomes *Flaviviridae*, which will result in a much more precise taxonomy.
 
-An example two-pass workflow to correspond to this use case follows.
-xxxxxxxx DESCRIBE WORKFLOW TO FILTER
-
 ### Best practice for selecting optional parameters
 There are three predominant reasons for long run times:
 1. Running GRAViTy-V2 on a low-spec machine. We recommend, as a bare minimum, an Intel 9th generation + CPU with at least 8 cores (or equivalent AMD/Apple chip), and at least 16 Gb RAM.
@@ -38,7 +35,7 @@ An example configuration file is included in the repository (./data/eva/example_
 
 ```$ python3 -m cli.gravity_new_classification --runfile path-to-runfile}```
 
-It is possible to batch automate multiple GRAViTy-V2 runs in this manner. An example script is included in ./dev/automated_batch_run.py
+Users may script this CLI entrypoint to do batch jobs.
 
 ### Dependency test & example run
 These endpoints exist for the purposes of testing installations and troubleshooting dependency problems. They require no user input other than calling from the command line.
@@ -49,3 +46,5 @@ These endpoints exist for the purposes of testing installations and troubleshoot
 
 ### cURLing endpoints
 Users may interact with any GRAViTy-V2 endpoint programmatically with cURL, either via scripting a payload or by reading in json config files. Full API schema to support this are generated automatically by the GRAViTy-V2 API: the easiest way to view this is to start the GRAViTy-V2 API and visit http://127.0.0.1:8000/openapi.json (assuming deployment on localhost). 
+
+It is possible to batch automate multiple GRAViTy-V2 runs in this manner. An example script is included in ./dev/automated_batch_run.py
