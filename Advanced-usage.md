@@ -33,7 +33,7 @@ Currently, CLI support only extends for the `new_classification_full`, `dependen
 ### New classification
 An example configuration file is included in the repository (./data/eva/example_runfile.json). Users may copy and modify this file, then trigger from the command line as follows (swapping path-to-runfile with user's file path).
 
-```$ python3 -m cli.gravity_new_classification --runfile path-to-runfile}```
+```$ python3 -m cli.gravity_new_classification --runfile path-to-runfile```
 
 Users may script this CLI entrypoint to do batch jobs.
 
